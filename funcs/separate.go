@@ -5,24 +5,16 @@ import (
 )
 
 func SeparateFilter(fields string) ([]string, []string) {
-	sliceFields := strings.Split(fields, ",")
 	var withoutDots []string
 	var withDots []string
 
-	if len(sliceFields) == 1 {
-		//check if dots exist
-		if strings.Contains(fields, ".") {
-			withDots = append(withDots, fields)
+	// Single-field input flows through the same split loop: Split on ","
+	// yields one element, so no special case is needed.
+	for _, field := range strings.Split(fields, ",") {
+		if strings.Contains(field, ".") {
+			withDots = append(withDots, field)
 		} else {
-			withoutDots = append(withoutDots, fields)
-		}
-	} else {
-		for _, vield := range sliceFields {
-			if strings.Contains(vield, ".") {
-				withDots = append(withDots, vield)
-			} else {
-				withoutDots = append(withoutDots, vield)
-			}
+			withoutDots = append(withoutDots, field)
 		}
 	}
 
