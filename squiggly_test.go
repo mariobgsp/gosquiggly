@@ -10,7 +10,7 @@ import (
 
 func TestSqu(t *testing.T) {
 
-	jsonString := ""
+	jsonString := `{"paymentmethod":{"bank":"bca"}}`
 	fields := "paymentmethod.bank"
 
 	var result map[string]interface{}

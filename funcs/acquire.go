@@ -41,7 +41,7 @@ func AcquireWithDots(fields []string, jsonStr map[string]interface{}) []map[stri
 
 			if strings.EqualFold(key, newFilter) {
 				// check if exist
-				boo := CheckOnMap(key, finalMap)
+				_, boo := finalMap[key]
 				// marshal into new Map
 				b, _ := json.Marshal(value)
 
@@ -68,14 +68,4 @@ func AcquireWithDots(fields []string, jsonStr map[string]interface{}) []map[stri
 	}
 
 	return collectedSlices
-}
-
-func CheckOnMap(key string, mapSample map[string]map[string]interface{}) bool {
-	check := false
-	for k := range mapSample {
-		if k == key {
-			check = true
-		}
-	}
-	return check
 }
